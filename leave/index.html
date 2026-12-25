@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>TEDD Leave Calendar 2027</title>
 <style>
-:root{--ink:#16181d;--dim:#5c6370;--line:#e2e4e9;--bg:#f5f6f8;--card:#fff;--hol:#b42318;--holbg:#fdecea;--ok:#0f6b52;--okbg:#d9f2e8;--wait:#7a4d00;--waitbg:#fff4d6}
+:root{--ink:#16181d;--dim:#5c6370;--line:#e2e4e9;--bg:#f5f6f8;--card:#fff;--ph:#1b56b3;--phbg:#e3edfd;--hol:#b42318;--holbg:#fdecea;--ok:#0f6b52;--okbg:#d9f2e8;--wait:#7a4d00;--waitbg:#fff4d6}
 *{box-sizing:border-box}body{margin:0;font:15px/1.45 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
 header{background:var(--ink);color:#fff;padding:12px 16px}header>div,main{max-width:1080px;margin:auto}header>div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 h1{font-size:18px;margin:0 auto 0 0;letter-spacing:.2px}main{padding:14px 12px 60px}h2{font-size:19px;margin:0}h3{font-size:15px;margin:16px 0 6px}
@@ -12,13 +12,13 @@ header button{background:transparent;color:#fff;border-color:#555b66;min-height:
 .note{background:var(--waitbg);color:var(--wait);padding:9px 12px;border-radius:9px;margin-bottom:12px;font-size:14px}.err{background:var(--holbg);color:var(--hol);padding:9px 12px;border-radius:9px;margin:8px 0}.err:empty{display:none}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--line);gap:1px;border:1px solid var(--line);border-radius:11px;overflow:hidden}
 .wd{background:var(--card);text-align:center;font-size:12.5px;color:var(--dim);padding:7px 0;font-weight:600}
-.day{background:var(--card);border:0;border-radius:0;min-height:98px;padding:5px;text-align:left;display:flex;flex-direction:column;gap:3px;align-items:stretch;justify-content:flex-start}.day.off{background:var(--bg)}.day.we{background:#fafbfc}.day.hol{background:var(--holbg)}
-.day:focus-visible{outline-offset:-3px}.day b{font-size:14px;width:25px;height:25px;display:grid;place-items:center;border-radius:50%}.day.hol b{color:var(--hol)}.day.today b{background:var(--ink);color:#fff}
-.hn{font-size:12px;line-height:1.25;color:var(--hol);font-weight:600;overflow-wrap:anywhere}.tm{font-size:11.5px;color:var(--dim)}
-.chip{font-size:12.5px;line-height:1.3;border-radius:5px;padding:2px 5px;background:var(--okbg);color:var(--ok);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid transparent}.chip.MC{background:#dbe9ff;color:#1d4e9e}.chip.EL{background:#eadcff;color:#5b2c9c}.chip.UL{background:#e0e3e9;color:#3a414d}.chip.Other{background:#ffe1ec;color:#9b1c54}.chip.w{background:var(--waitbg);color:var(--wait);border:1px dashed #c99a2e}.chip.half{background-image:linear-gradient(90deg,transparent 50%,#fff 50%);border:1px solid currentColor}.chip.w.half{border-style:dashed}
+.day{background:var(--card);border:0;border-radius:0;min-height:98px;padding:5px;text-align:left;display:flex;flex-direction:column;gap:3px;align-items:stretch;justify-content:flex-start}.day.off{background:var(--bg)}.day.we{background:#fafbfc}.day.hol{background:var(--phbg)}
+.day:focus-visible{outline-offset:-3px}.day b{font-size:14px;width:25px;height:25px;display:grid;place-items:center;border-radius:50%}.day.hol b{color:var(--ph)}.day.today b{background:var(--ink);color:#fff}
+.hn{font-size:12px;line-height:1.25;color:var(--ph);font-weight:600;overflow-wrap:anywhere}.tm{font-size:11.5px;color:var(--dim)}
+.chip{font-size:12.5px;line-height:1.3;border-radius:5px;padding:2px 5px;background:var(--okbg);color:var(--ok);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid transparent}.chip.MC{background:#fbd3cf;color:#9a1b10}.chip.EL{background:#eadcff;color:#5b2c9c}.chip.UL{background:#e0e3e9;color:#3a414d}.chip.Other{background:#ffe1ec;color:#9b1c54}.chip.w{background:var(--waitbg);color:var(--wait);border:1px dashed #c99a2e}.chip.half{background-image:linear-gradient(90deg,transparent 50%,#fff 50%);border:1px solid currentColor}.chip.w.half{border-style:dashed}
 .key{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--dim);margin:10px 2px}.key i{display:inline-block;width:13px;height:13px;border-radius:4px;vertical-align:-2px;margin-right:5px}.key .chip{display:inline-block;flex:none;min-width:26px;text-align:center;margin-right:6px;padding:0 5px}.key>span{display:inline-flex;align-items:center}.key i{flex:none}
 .year{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}.mini{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%}.mini strong{display:block;margin-bottom:6px}
-.mg{display:grid;grid-template-columns:repeat(7,1fr);font-size:12px;text-align:center;gap:2px}.mg span{padding:3px 0;border-radius:5px}.mg .h{background:var(--hol);color:#fff;font-weight:600}.mg .l{background:var(--okbg);color:var(--ok);font-weight:600}.mg .q{background:var(--waitbg);color:var(--wait);font-weight:600}
+.mg{display:grid;grid-template-columns:repeat(7,1fr);font-size:12px;text-align:center;gap:2px}.mg span{padding:3px 0;border-radius:5px}.mg .h{background:var(--ph);color:#fff;font-weight:600}.mg .l{background:var(--okbg);color:var(--ok);font-weight:600}.mg .q{background:var(--waitbg);color:var(--wait);font-weight:600}
 .list{list-style:none;margin:0;padding:0}.list li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.dim{color:var(--dim);font-size:13.5px}
 table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}td:nth-child(n+2),th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
 dialog{border:0;border-radius:14px;padding:18px;width:min(460px,calc(100vw - 20px));max-height:92vh;overflow:auto;color:inherit}dialog::backdrop{background:rgba(15,18,25,.5)}dialog h2{margin-bottom:8px}
@@ -115,7 +115,7 @@ function draw() {
   a.append(y ? year() : monthGrid());
   var k = function (c, t) { return h('span', {}, h('i', { style: 'background:' + c }), t); };
   var c = function (cls, t, label) { return h('span', {}, h('span', { className: 'chip ' + cls }, t), label); };
-  a.append(h('div', { className: 'key' }, k('var(--hol)', T('Public holiday', 'Cuti umum')),
+  a.append(h('div', { className: 'key' }, k('var(--ph)', T('Public holiday', 'Cuti umum')),
     pin ? TYPES.map(function (t) { return c(t, t === 'Other' ? '+' : t, T(TYPE[t][0], TYPE[t][1]).replace(/ \(.*/, '')); }) : c('', 'A', T('On leave', 'Bercuti')),
     c('half', '½', T('Half day', 'Separuh hari')), c('w', '?', T('Waiting for approval', 'Menunggu kelulusan'))));
   if (!pin) mineList(a);
@@ -162,7 +162,7 @@ function form(d) {
     var n = countDays(group(who.value), fr.value, to.value, hf.value, data.holidays), b = data.balance && data.balance[who.value], also = {};
     for (var x = fr.value; x <= to.value; x = addDays(x, 1)) off(x).forEach(function (l) { if (l.name !== who.value) also[l.name] = group(l.name); });
     sum.append(h('strong', {}, T('Counts as ', 'Dikira ') + num(n)), T('. Holidays and rest days are not counted.', '. Cuti umum dan hari rehat tidak dikira.'));
-    if (ty.value === 'AL' && b) { sum.append(h('div', {}, T('AL left now: ', 'Baki AL sekarang: ') + num(b.left) + (b.waiting ? T(', with ' + num(b.waiting) + ' waiting', ', dengan ' + num(b.waiting) + ' menunggu') : ''))); if (n + b.waiting > b.left) sum.append(h('div', { className: 'hn', style: 'font-size:14px' }, T('This is more than the AL left.', 'Ini melebihi baki AL.'))); }
+    if (ty.value === 'AL' && b) { sum.append(h('div', {}, T('AL left now: ', 'Baki AL sekarang: ') + num(b.left) + (b.waiting ? T(', with ' + num(b.waiting) + ' waiting', ', dengan ' + num(b.waiting) + ' menunggu') : ''))); if (n + b.waiting > b.left) sum.append(h('div', { className: 'hn', style: 'font-size:14px;color:var(--hol)' }, T('This is more than the AL left.', 'Ini melebihi baki AL.'))); }
     var k = Object.keys(also); if (k.length) sum.append(h('div', { style: 'color:var(--wait)' }, T('Also off on these dates: ', 'Turut bercuti pada tarikh ini: ') + k.map(function (z) { return z + (also[z] === group(who.value) && also[z] !== 'None' ? T(' (same weekend team)', ' (pasukan hujung minggu sama)') : ''); }).join(', ')));
     if (ty.value === 'MC' && !pin) sum.append(h('div', {}, T('Please also send the MC photo to the manager on WhatsApp.', 'Sila hantar juga gambar MC kepada pengurus di WhatsApp.')));
   };
