@@ -15,7 +15,7 @@ header button{background:transparent;color:#fff;border-color:#555b66;min-height:
 .day{background:var(--card);border:0;border-radius:0;min-height:98px;padding:5px;text-align:left;display:flex;flex-direction:column;gap:3px;align-items:stretch;justify-content:flex-start}.day.off{background:var(--bg)}.day.we{background:#fafbfc}.day.hol{background:var(--phbg)}
 .day:focus-visible{outline-offset:-3px}.day b{font-size:14px;width:25px;height:25px;display:grid;place-items:center;border-radius:50%}.day.hol b{color:var(--ph)}.day.today b{background:var(--ink);color:#fff}
 .hn{font-size:12px;line-height:1.25;color:var(--ph);font-weight:600;overflow-wrap:anywhere}.tm{font-size:11.5px;color:var(--dim)}
-.chip{font-size:12.5px;line-height:1.3;border-radius:5px;padding:2px 5px;background:var(--okbg);color:var(--ok);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid transparent}.chip.MC{background:#fbd3cf;color:#9a1b10}.chip.EL{background:#eadcff;color:#5b2c9c}.chip.UL{background:#e0e3e9;color:#3a414d}.chip.Other{background:#ffe1ec;color:#9b1c54}.chip.w{background:var(--waitbg);color:var(--wait);border:1px dashed #c99a2e}.chip.half{background-image:linear-gradient(90deg,transparent 50%,#fff 50%);border:1px solid currentColor}.chip.w.half{border-style:dashed}
+.chip{font-size:12.5px;line-height:1.3;border-radius:5px;padding:2px 5px;background:var(--okbg);color:var(--ok);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid transparent}.chip.MC{background:#fbd3cf;color:#9a1b10}.chip.EL{background:#eadcff;color:#5b2c9c}.chip.UL{background:#e0e3e9;color:#3a414d}.chip.w{background:var(--waitbg);color:var(--wait);border:1px dashed #c99a2e}.chip.half{background-image:linear-gradient(90deg,transparent 50%,#fff 50%);border:1px solid currentColor}.chip.w.half{border-style:dashed}
 .key{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--dim);margin:10px 2px}.key i{display:inline-block;width:13px;height:13px;border-radius:4px;vertical-align:-2px;margin-right:5px}.key .chip{display:inline-block;flex:none;min-width:26px;text-align:center;margin-right:6px;padding:0 5px}.key>span{display:inline-flex;align-items:center}.key i{flex:none}
 .year{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:12px}.mini{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%}.mini strong{display:block;margin-bottom:6px}
 .mg{display:grid;grid-template-columns:repeat(7,1fr);font-size:12px;text-align:center;gap:2px}.mg span{padding:3px 0;border-radius:5px}.mg .h{background:var(--ph);color:#fff;font-weight:600}.mg .l{background:var(--okbg);color:var(--ok);font-weight:600}.mg .q{background:var(--waitbg);color:var(--wait);font-weight:600}
@@ -51,7 +51,7 @@ var HOLIDAYS = [
   ["2027-12-11","Sultan of Selangor's Birthday"],
   ["2027-12-25","Christmas"],
 ];
-var TYPES = ['AL', 'MC', 'EL', 'UL', 'Other'];
+var TYPES = ['AL', 'MC', 'EL', 'UL'];
 function isDate(s) { var t = /^2027-\d\d-\d\d$/.test(s) ? Date.parse(s + "T12:00:00Z") : NaN; return !isNaN(t) && new Date(t).toISOString().slice(0, 10) === s; }
 function weekday(iso) { return new Date(iso + 'T12:00:00Z').getUTCDay(); }
 function addDays(iso, n) { return new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10); }
@@ -78,7 +78,7 @@ function say(s) { var p = String(s).split('||'); return ms && p[1] ? p[1] : p[0]
 function h(tag, p) { var e = document.createElement(tag); for (var k in p || {}) { if (k === 'on') e.onclick = p.on; else if (k in e && k !== 'list') e[k] = p[k]; else e.setAttribute(k, p[k]); } for (var i = 2; i < arguments.length; i++) [].concat(arguments[i]).forEach(function (c) { if (c != null && c !== false) e.append(c); }); return e; }
 var MON = [['January','Januari'],['February','Februari'],['March','Mac'],['April','April'],['May','Mei'],['June','Jun'],['July','Julai'],['August','Ogos'],['September','September'],['October','Oktober'],['November','November'],['December','Disember']];
 var DAY = [['Sun','Ahd'],['Mon','Isn'],['Tue','Sel'],['Wed','Rab'],['Thu','Kha'],['Fri','Jum'],['Sat','Sab']];
-var TYPE = { AL: ['Annual leave (AL)', 'Cuti tahunan (AL)'], MC: ['Medical leave (MC)', 'Cuti sakit (MC)'], EL: ['Emergency leave (EL)', 'Cuti kecemasan (EL)'], UL: ['Unpaid leave (UL)', 'Cuti tanpa gaji (UL)'], Other: ['Other', 'Lain-lain'] };
+var TYPE = { AL: ['Annual leave (AL)', 'Cuti tahunan (AL)'], MC: ['Medical leave (MC)', 'Cuti sakit (MC)'], EL: ['Emergency leave (EL)', 'Cuti kecemasan (EL)'], UL: ['Unpaid leave (UL)', 'Cuti tanpa gaji (UL)'] };
 var STAT = { Waiting: ['Waiting for approval', 'Menunggu kelulusan'], Approved: ['Approved', 'Diluluskan'], Rejected: ['Not approved', 'Tidak diluluskan'], Cancelled: ['Cancelled', 'Dibatalkan'] };
 function mon(n) { return T(MON[n - 1][0], MON[n - 1][1]); }
 function nice(d) { var w = DAY[weekday(d)]; return T(w[0], w[1]) + ' ' + +d.slice(8) + ' ' + mon(+d.slice(5, 7)).slice(0, 3); }
@@ -116,7 +116,7 @@ function draw() {
   var k = function (c, t) { return h('span', {}, h('i', { style: 'background:' + c }), t); };
   var c = function (cls, t, label) { return h('span', {}, h('span', { className: 'chip ' + cls }, t), label); };
   a.append(h('div', { className: 'key' }, k('var(--ph)', T('Public holiday', 'Cuti umum')),
-    pin ? TYPES.map(function (t) { return c(t, t === 'Other' ? '+' : t, T(TYPE[t][0], TYPE[t][1]).replace(/ \(.*/, '')); }) : c('', 'A', T('On leave', 'Bercuti')),
+    pin ? TYPES.map(function (t) { return c(t, t, T(TYPE[t][0], TYPE[t][1]).replace(/ \(.*/, '')); }) : c('', 'A', T('On leave', 'Bercuti')),
     c('half', '½', T('Half day', 'Separuh hari')), c('w', '?', T('Waiting for approval', 'Menunggu kelulusan'))));
   if (!pin) mineList(a);
   a.append(h('h3', {}, T('Holidays 2027 (national and Selangor)', 'Cuti umum 2027 (kebangsaan dan Selangor)')), h('ul', { className: 'list' }, Object.keys(data.holidays).sort().map(function (d) { return h('li', {}, h('strong', {}, nice(d) + ': '), data.holidays[d]); })), h('p', { className: 'dim' }, T('(*) The government can still change this date.', '(*) Kerajaan masih boleh mengubah tarikh ini.')));
