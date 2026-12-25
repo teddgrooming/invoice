@@ -6,6 +6,7 @@
 header{background:var(--ink);color:#fff;padding:12px 16px}header>div,main{max-width:1080px;margin:auto}header>div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 h1{font-size:18px;margin:0 auto 0 0;letter-spacing:.2px}main{padding:14px 12px 60px}h2{font-size:19px;margin:0}h3{font-size:15px;margin:16px 0 6px}
 button,select,input{font:inherit;color:inherit}button{min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:9px;background:var(--card);cursor:pointer}
+.hm details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}.hm summary{padding:11px 12px;cursor:pointer;font-weight:600}.hm summary .dim{font-weight:400}.hm p{margin:0;padding:9px 12px;border-top:1px solid var(--line)}
 .mh{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}.mh h3{margin:0}.btn{display:inline-flex;align-items:center;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:inherit;text-decoration:none}
 header button{background:transparent;color:#fff;border-color:#555b66;min-height:38px;padding:5px 12px}button.main{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600}button.no{color:var(--hol)}button:disabled{opacity:.5}
 :focus-visible{outline:3px solid #4b8bf5;outline-offset:2px}
@@ -81,7 +82,7 @@ var CONNECT = {"url":"https://script.google.com/macros/s/AKfycbyHhlvedZHsMTje-5p
 var SHEET = 'https://docs.google.com/spreadsheets/d/1RRtZQyg6CRk5iu4w4MhfrAz4r7LpELahd8S_VPH0tn4/edit'; // private: Google asks for the owner sign-in
 (function () {
 'use strict';
-var $ = function (id) { return document.getElementById(id); }, store = window.localStorage, data = null, pin = '', view = 'month', busy = false;
+var $ = function (id) { return document.getElementById(id); }, store = window.localStorage, data = null, pin = '', view = 'month', busy = false, openHol = {};
 var ms = store.teddLang === 'ms', me = store.teddMe || '', codes = JSON.parse(store.teddCodes || '[]');
 var today = new Date(Date.now() + 288e5).toISOString().slice(0, 10), month = today.slice(0, 4) === YEAR ? +today.slice(5, 7) : 1;
 function T(e, m) { return ms ? m : e; }
@@ -130,7 +131,13 @@ function draw() {
     pin ? TYPES.map(function (t) { return c(t, t, T(TYPE[t][0], TYPE[t][1]).replace(/ \(.*/, '')); }) : c('', 'A', T('On leave', 'Bercuti')),
     c('half', '½', T('Half day', 'Separuh hari')), c('w', '?', T('Waiting for approval', 'Menunggu kelulusan'))));
   if (!pin) mineList(a);
-  a.append(h('h3', {}, T('Holidays 2027 (national and Selangor)', 'Cuti umum 2027 (kebangsaan dan Selangor)')), h('ul', { className: 'list' }, Object.keys(data.holidays).sort().map(function (d) { return h('li', {}, h('strong', {}, nice(d) + ': '), data.holidays[d]); })), h('p', { className: 'dim' }, T('(*) The government can still change this date.', '(*) Kerajaan masih boleh mengubah tarikh ini.')));
+  a.append(h('h3', {}, T('Holidays 2027 (national and Selangor)', 'Cuti umum 2027 (kebangsaan dan Selangor)')), holidayList(), h('p', { className: 'dim' }, T('(*) The government can still change this date.', '(*) Kerajaan masih boleh mengubah tarikh ini.')));
+}
+function holidayList() { // one line per month; stays open or closed when the page redraws
+  var by = {}; Object.keys(data.holidays).sort().forEach(function (d) { var m = +d.slice(5, 7); (by[m] = by[m] || []).push(d); });
+  return h('div', { className: 'hm' }, Object.keys(by).map(function (m) {
+    return h('details', { open: !!openHol[m], ontoggle: function () { openHol[m] = this.open; } }, h('summary', {}, mon(+m), h('span', { className: 'dim' }, ' (' + by[m].length + ')')), by[m].map(function (d) { return h('p', {}, h('strong', {}, nice(d) + ': '), data.holidays[d]); }));
+  }));
 }
 function chip(l) { return 'chip' + (l.half ? ' half' : '') + (l.status === 'Waiting' ? ' w' : pin && l.type ? ' ' + l.type : ''); }
 function cells(m) { var f = YEAR + '-' + ('0' + m).slice(-2) + '-01', o = []; for (var i = 0; i < (weekday(f) + 6) % 7; i++) o.push(''); for (var d = f; d.slice(0, 7) === f.slice(0, 7); d = addDays(d, 1)) o.push(d); while (o.length % 7) o.push(''); return o; }
