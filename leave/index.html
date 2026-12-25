@@ -6,6 +6,7 @@
 header{background:var(--ink);color:#fff;padding:12px 16px}header>div,main{max-width:1080px;margin:auto}header>div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 h1{font-size:18px;margin:0 auto 0 0;letter-spacing:.2px}main{padding:14px 12px 60px}h2{font-size:19px;margin:0}h3{font-size:15px;margin:16px 0 6px}
 button,select,input{font:inherit;color:inherit}button{min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:9px;background:var(--card);cursor:pointer}
+.mh{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}.mh h3{margin:0}.btn{display:inline-flex;align-items:center;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:inherit;text-decoration:none}
 header button{background:transparent;color:#fff;border-color:#555b66;min-height:38px;padding:5px 12px}button.main{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600}button.no{color:var(--hol)}button:disabled{opacity:.5}
 :focus-visible{outline:3px solid #4b8bf5;outline-offset:2px}
 .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.bar h2{flex:1;min-width:150px;text-align:center}.bar .main{margin-left:auto}
@@ -77,6 +78,7 @@ function countDays(group, from, to, half, hol) {
   return n;
 }
 var CONNECT = {"url":"https://script.google.com/macros/s/AKfycbyHhlvedZHsMTje-5pG6FFulF2spW5QV13SFQMPNdTZcD0Ua4QH9C2wS7C9zokHohc_YQ/exec","key":"3b086182-f1b4-4020-a5db-a42e63f8d3d6"};
+var SHEET = 'https://docs.google.com/spreadsheets/d/1RRtZQyg6CRk5iu4w4MhfrAz4r7LpELahd8S_VPH0tn4/edit'; // private: Google asks for the owner sign-in
 (function () {
 'use strict';
 var $ = function (id) { return document.getElementById(id); }, store = window.localStorage, data = null, pin = '', view = 'month', busy = false;
@@ -196,7 +198,7 @@ function mineList(a) {
 }
 function manager(a) {
   var w = data.leave.filter(function (l) { return l.status === 'Waiting'; }).sort(function (x, y) { return x.from < y.from ? -1 : 1; }), ap = data.leave.filter(function (l) { return l.status === 'Approved'; }).sort(function (x, y) { return x.from < y.from ? -1 : 1; });
-  a.append(h('h3', { style: 'margin-top:0' }, T('Waiting for you: ', 'Menunggu anda: ') + w.length));
+  a.append(h('div', { className: 'mh' }, h('h3', {}, T('Waiting for you: ', 'Menunggu anda: ') + w.length), h('a', { className: 'btn', href: SHEET, target: '_blank', rel: 'noopener noreferrer' }, T('Open leave records', 'Buka rekod cuti'))));
   if (w.length) a.append(h('ul', { className: 'list' }, w.map(function (l) {
     var also = {}, r = h('input', { placeholder: T('Reply to staff (optional)', 'Balasan kepada staf (pilihan)'), ariaLabel: T('Reply to staff', 'Balasan kepada staf'), maxLength: 200 }), er = h('div', { className: 'err', role: 'alert' }), b = data.balance[l.name];
     for (var x = l.from; x <= l.to; x = addDays(x, 1)) off(x).forEach(function (o) { if (o.name !== l.name) also[o.name + (o.status === 'Waiting' ? T(' (waiting)', ' (menunggu)') : '')] = 1; });
