@@ -78,8 +78,8 @@ function countDays(group, from, to, half, hol) {
   for (var d = from; d <= to; d = addDays(d, 1)) n += half ? Math.min(0.5, dayValue(group, d, hol)) : dayValue(group, d, hol);
   return n;
 }
-var CONNECT = {"url":"https://script.google.com/macros/s/AKfycbyHhlvedZHsMTje-5pG6FFulF2spW5QV13SFQMPNdTZcD0Ua4QH9C2wS7C9zokHohc_YQ/exec","key":"3b086182-f1b4-4020-a5db-a42e63f8d3d6"};
-var SHEET = 'https://docs.google.com/spreadsheets/d/1RRtZQyg6CRk5iu4w4MhfrAz4r7LpELahd8S_VPH0tn4/edit'; // private: Google asks for the owner sign-in
+var CONNECT = {"url":"https://script.google.com/macros/s/AKfycbw--HVmuZb-wn3yA-Vhg6d7oku6t2RmQB5JkAzt5ZPEY0FAkRYzWNgpjeq5FV_qysvf/exec","key":"850fa07a-4560-413c-8846-169a7f99d826"};
+var SHEET = 'https://docs.google.com/spreadsheets/d/1Yik3C-P9mhPPb1gWb1fm5aAuH-TvTu7FakrFwUBlKjY/edit'; // private: Google asks for the owner sign-in
 (function () {
 'use strict';
 var $ = function (id) { return document.getElementById(id); }, store = window.localStorage, data = null, pin = '', view = 'month', busy = false, openHol = {};
